@@ -34,11 +34,7 @@
 \maketitle
 
 \begin{abstract}
-Replicable learning requires two executions on independent data and shared internal randomness to return exactly the same output. For linear Markov decision processes, the first provable methods obtain this stability by replicating regression parameters, at a cost of eighth-order accuracy and very high horizon dependence. We show that this loss is not intrinsic. For discounted linear transition models with $K$ anchor state-action pairs, we give a polynomial-time, exactly $\rho$-replicable policy estimator using
-\[
-\widetilde O\!\left(\frac{K^2}{\rho^2}\left[\frac{1}{(1-\gamma)^3\varepsilon^2}+\frac{1}{(1-\gamma)^4}\right]\right)
-\]
-simulator calls in the worst case and one fewer factor of $1/\rho$ in expectation. In the standard high-accuracy regime, this preserves the minimax $(1-\gamma)^{-3}\varepsilon^{-2}$ dependence of nonreplicable planning. The proof introduces a variance-sensitive replicable lower confidence bound and a heterogeneous adaptive composition theorem, then compiles them into a monotone variance-reduced planner. We also prove a matching lower bound, up to logarithms, for parallel generative sampling. The reduction uses rare Bernoulli coordinates and is tight simultaneously in feature dimension, horizon, accuracy, and replicability. A secondary compiler applies beyond anchor models under stable signed interpolation.
+Replicable learning requires two executions on independent data and shared internal randomness to return exactly the same output. For linear Markov decision processes, the first provable methods obtain this stability by replicating regression parameters, at a cost of eighth-order accuracy and very high horizon dependence. We show that this loss is not intrinsic. For discounted linear transition models with $K$ anchor state-action pairs, we give a polynomial-time, exactly $\rho$-replicable policy estimator using \[ \widetilde O\!\left(\frac{K^2}{\rho^2}\left[\frac{1}{(1-\gamma)^3\varepsilon^2}+\frac{1}{(1-\gamma)^4}\right]\right) \] simulator calls in the worst case and one fewer factor of $1/\rho$ in expectation. In the standard high-accuracy regime, this preserves the minimax $(1-\gamma)^{-3}\varepsilon^{-2}$ dependence of nonreplicable planning. The proof introduces a variance-sensitive replicable lower confidence bound and a heterogeneous adaptive composition theorem, then compiles them into a monotone variance-reduced planner. We also prove a matching lower bound, up to logarithms, for parallel generative sampling. The reduction uses rare Bernoulli coordinates and is tight simultaneously in feature dimension, horizon, accuracy, and replicability. A secondary compiler applies beyond anchor models under stable signed interpolation.
 \end{abstract}
 
 \section{Introduction}
@@ -104,24 +100,13 @@ For the lower bound, constant-bias coin problems are insufficient because they m
 We consider a discounted MDP $M=(\cS,\cA,P,r,\gamma)$ with possibly infinite state and action spaces, known rewards $r(s,a)\in[0,1]$, and a generative model that returns an independent $S'\sim P(\cdot\mid s,a)$ for a queried pair. For a stationary policy $\pi$, write $v^\pi$ for its value and $v^*$ for the optimum. A policy is $\varepsilon$-optimal if $\|v^*-v^\pi\|_\infty\le\varepsilon$.
 
 \begin{definition}[Anchor linear transition model]
-There are known features $\phi:\cS\times\cA\to\mathbb R^K$, unknown signed measures $\psi_1,\ldots,\psi_K$, and known anchors $x_k=(s_k,a_k)$ such that
-\[
-P(\cdot\mid s,a)=\sum_{k=1}^K\phi_k(s,a)\psi_k(\cdot),
-\quad \phi_k(s,a)\ge0,
-\quad \sum_k\phi_k(s,a)=1,
-\quad \phi(x_k)=e_k.
-\]
-Equivalently, every transition law is a convex combination of the $K$ anchor transition laws $P_k=P(\cdot\mid x_k)$.
+There are known features $\phi:\cS\times\cA\to\mathbb R^K$, unknown signed measures $\psi_1,\ldots,\psi_K$, and known anchors $x_k=(s_k,a_k)$ such that \[ P(\cdot\mid s,a)=\sum_{k=1}^K\phi_k(s,a)\psi_k(\cdot), \quad \phi_k(s,a)\ge0, \quad \sum_k\phi_k(s,a)=1, \quad \phi(x_k)=e_k. \] Equivalently, every transition law is a convex combination of the $K$ anchor transition laws $P_k=P(\cdot\mid x_k)$.
 \end{definition}
 
 This is the anchor condition of \citet{yang2019sampleoptimal}. It is a standard identifiable subclass of linear transition and linear MDP models. We assume the same deterministic action-maximization oracle used by that work, with fixed tie-breaking.
 
 \begin{definition}[Exact replicability]
-A randomized policy estimator $A$ is $\rho$-replicable if for every $M$, two runs on independent simulator samples $Z,Z'$ and shared internal randomness $R$ satisfy
-\[
-\Prb_{Z,Z',R}\{A(M,Z,R)=A(M,Z',R)\}\ge1-\rho.
-\]
-Equality refers to the finite policy representation and hence, under fixed decoding and tie-breaking, to the policy on every state.
+A randomized policy estimator $A$ is $\rho$-replicable if for every $M$, two runs on independent simulator samples $Z,Z'$ and shared internal randomness $R$ satisfy \[ \Prb_{Z,Z',R}\{A(M,Z,R)=A(M,Z',R)\}\ge1-\rho. \] Equality refers to the finite policy representation and hence, under fixed decoding and tie-breaking, to the policy on every state.
 \end{definition}
 
 We use $\widetilde O$ and $\widetilde\Omega$ to suppress logarithms in $K,T,1/\varepsilon,1/\delta$, and $1/\rho$. All stated sample counts are individual simulator calls. A parallel round that queries all anchors costs $K$ calls.
@@ -140,10 +125,7 @@ Let $X\in[0,B]$ have mean $\mu$ and variance at most $s$. Given $a>0$, $r,\eta\i
 \item its output $q$ satisfies $|q-\mu|\le2a$ with probability at least $1-\eta$,
 \item two executions with shared randomness agree except with probability at most $4r+2\eta$,
 \item its expected sample count is
-\[
-\widetilde O\!\left(\frac{s}{ra^2}+\frac{B}{a}\log\frac1r+1\right),
-\]
-and its capped count is $\widetilde O(s/(r^2a^2)+B/(ra)+1)$.
+\[ \widetilde O\!\left(\frac{s}{ra^2}+\frac{B}{a}\log\frac1r+1\right), \] and its capped count is $\widetilde O(s/(r^2a^2)+B/(ra)+1)$.
 \end{enumerate}
 \end{lemma}
 
@@ -165,11 +147,7 @@ Let $X\in[0,B]$ have mean $\mu$ and variance $v$. For every integer $m\ge2$ and 
 Two executions with shared randomness agree except with probability at most $r$. The expected sample count is $\widetilde O(m/r)$ and the capped count is $\widetilde O(m/r^2)$.
 \end{theorem}
 
-The construction first replicates an upper dyadic scale $s\le C(v+B^2/\sqrt m)$ for the variance. It then applies Lemma~\ref{lem:grid} at width
-\[
-a=C\left(\sqrt{s\log(1/\eta)/m}+B\log(1/\eta)m^{-3/4}\right)
-\]
-and subtracts a constant multiple of $a$. The variance term in Lemma~\ref{lem:grid} costs at most $\widetilde O(m/r)$. The range term is lower order. Importantly, rounding adds only the same width already present in~\eqref{eq:rlcbwidth}.
+The construction first replicates an upper dyadic scale $s\le C(v+B^2/\sqrt m)$ for the variance. It then applies Lemma~\ref{lem:grid} at width \[ a=C\left(\sqrt{s\log(1/\eta)/m}+B\log(1/\eta)m^{-3/4}\right) \] and subtracts a constant multiple of $a$. The variance term in Lemma~\ref{lem:grid} costs at most $\widetilde O(m/r)$. The range term is lower order. Importantly, rounding adds only the same width already present in~\eqref{eq:rlcbwidth}.
 
 \section{Heterogeneous adaptive composition}
 \label{sec:composition}
@@ -200,14 +178,7 @@ V_\Theta(s)=\max_{w\in\Theta}\max_{a\in\cA}
 \{r(s,a)+\gamma\phi(s,a)^\top w\}.
 \label{eq:representation}
 \end{equation}
-The maximizing action, vector, and all ties use a fixed rule. Let
-\[
-R'=\Theta(\log(T/\varepsilon)),\quad
-R=\Theta(TR'),\quad
-m=\widetilde\Theta(T^3/\varepsilon^2),\quad
-m_1=\widetilde\Theta(T^2).
-\]
-At outer epoch $i$, the algorithm calls
+The maximizing action, vector, and all ties use a fixed rule. Let \[ R'=\Theta(\log(T/\varepsilon)),\quad R=\Theta(TR'),\quad m=\widetilde\Theta(T^3/\varepsilon^2),\quad m_1=\widetilde\Theta(T^2). \] At outer epoch $i$, the algorithm calls
 \begin{equation}
 \underline w_{i,0}(k)=
 \LCB_{m,r_{i,0,k},\eta_{i,0,k}}
@@ -232,16 +203,7 @@ The conditional law of total variance then yields the same epoch-halving invaria
 
 \begin{lemma}[Robust OPPQ]
 \label{lem:robustoppq}
-For the schedule displayed above, suppose every outer anchor estimate is a lower bound with error
-\[
-C\left(\sqrt{\operatorname{Var}_{P_k}(V_{\Theta_{i,0}})/m}
-+T/m^{3/4}\right),
-\]
-and every inner control-variate estimate is a lower bound with error $C2^{-i}T/\sqrt{m_1}$, up to common logarithmic factors. Then the deterministic OPPQ recursion satisfies
-\[
-\|v^*-V_{\Theta_{i,0}}\|_\infty\le2^{-i}T
-\]
-for every epoch and returns an $\varepsilon$-optimal policy.
+For the schedule displayed above, suppose every outer anchor estimate is a lower bound with error \[ C\left(\sqrt{\operatorname{Var}_{P_k}(V_{\Theta_{i,0}})/m} +T/m^{3/4}\right), \] and every inner control-variate estimate is a lower bound with error $C2^{-i}T/\sqrt{m_1}$, up to common logarithmic factors. Then the deterministic OPPQ recursion satisfies \[ \|v^*-V_{\Theta_{i,0}}\|_\infty\le2^{-i}T \] for every epoch and returns an $\varepsilon$-optimal policy.
 \end{lemma}
 
 Theorem~\ref{thm:rlcb} supplies exactly these conditions. Replicability follows backward through the adaptive transcript. Conditional on equal previous estimates, the two executions have equal $V_\Theta$, so their next query has the same population distribution. Equal scalar outputs imply equal $\Theta$ and hence equal policies.
@@ -267,12 +229,7 @@ In particular, if $\varepsilon\le T^{-1/2}$, these bounds are $\widetilde O(K^2T
 \end{theorem}
 
 \begin{proof}[Proof sketch]
-There are $L_o=\widetilde O(K)$ outer calls with $c_j=m$ and $L_i=\widetilde O(KT)$ inner calls with $c_j=m_1$. Thus
-\[
-A=L_o\sqrt m+L_i\sqrt{m_1}
-=\widetilde O(KT^{3/2}/\varepsilon+KT^2).
-\]
-Apply Theorem~\ref{thm:composition} and absorb the cross term in $A^2$. Correctness follows from Theorem~\ref{thm:rlcb}, Lemma~\ref{lem:robustoppq}, and the conditional union bound. The fallback is an ordinary OPPQ execution with failure probability $\delta/2$. Full details are in Appendix~\ref{app:mainproof}.
+There are $L_o=\widetilde O(K)$ outer calls with $c_j=m$ and $L_i=\widetilde O(KT)$ inner calls with $c_j=m_1$. Thus \[ A=L_o\sqrt m+L_i\sqrt{m_1} =\widetilde O(KT^{3/2}/\varepsilon+KT^2). \] Apply Theorem~\ref{thm:composition} and absorb the cross term in $A^2$. Correctness follows from Theorem~\ref{thm:rlcb}, Lemma~\ref{lem:robustoppq}, and the conditional union bound. The fallback is an ordinary OPPQ execution with failure probability $\delta/2$. Full details are in Appendix~\ref{app:mainproof}.
 \end{proof}
 
 The quadratic rather than linear $K$ dependence is not an artifact of independent coordinate rounding. Section~\ref{sec:lower} shows it is necessary under parallel sampling.
@@ -303,11 +260,7 @@ simulator calls in the parallel-sampling model.
 \end{theorem}
 
 \begin{proof}[Construction]
-Let $n=\Theta(K)$ and create context states $s_1,\ldots,s_n$ plus an absorbing zero-reward state. At $s_i$ there are two actions. Each gives reward one, stays in $s_i$ with probability $1-f$, and otherwise absorbs. One action has known failure probability $b=c_0/T$. The other has $b+\theta_i\Delta$, where $\theta_i\in\{-1,+1\}$ and $\Delta=c_1\varepsilon/T^2$. For appropriate constants, $\Delta\le b/4$. The stationary value under failure probability $f$ is
-\[
-V(f)=\frac{1}{1-\gamma(1-f)},
-\]
-and $|V(b+\Delta)-V(b)|>4\varepsilon$. Hence every $\varepsilon$-optimal policy reveals each $\theta_i$. The model has one-hot anchor features with $K=\Theta(n)$.
+Let $n=\Theta(K)$ and create context states $s_1,\ldots,s_n$ plus an absorbing zero-reward state. At $s_i$ there are two actions. Each gives reward one, stays in $s_i$ with probability $1-f$, and otherwise absorbs. One action has known failure probability $b=c_0/T$. The other has $b+\theta_i\Delta$, where $\theta_i\in\{-1,+1\}$ and $\Delta=c_1\varepsilon/T^2$. For appropriate constants, $\Delta\le b/4$. The stationary value under failure probability $f$ is \[ V(f)=\frac{1}{1-\gamma(1-f)}, \] and $|V(b+\Delta)-V(b)|>4\varepsilon$. Hence every $\varepsilon$-optimal policy reveals each $\theta_i$. The model has one-hot anchor features with $K=\Theta(n)$.
 
 Lemma~\ref{lem:rarecoins} gives $m=\widetilde\Omega(nT^3/(\varepsilon^2\rho^2))$ parallel rounds because $b\asymp T^{-1}$ and $\Delta\asymp\varepsilon T^{-2}$. Each round costs $\Theta(n)$ calls. Multiplication gives the theorem. Appendix~\ref{app:lower} handles randomized stationary policies and constants.
 \end{proof}
@@ -321,13 +274,7 @@ The restriction to parallel sampling is real. Whether fully adaptive generative 
 
 \begin{corollary}[Signed-core compiler]
 \label{cor:signed}
-For a horizon-$H$ linear MDP with a known $(k,\Lambda)$ stable core and $\varepsilon\in(0,1]$, $\delta,\rho\in(0,1/8)$, there is an efficient $\rho$-replicable policy estimator that is uniformly $\varepsilon$-optimal with probability at least $1-\delta$ and uses
-\[
-\widetilde O\!\left(\frac{k^2\Lambda^2}{\varepsilon^2\rho^2}
-\left(\sum_{h=1}^H\sqrt h\right)^4\right)
-=\widetilde O\!\left(\frac{k^2\Lambda^2H^6}{\varepsilon^2\rho^2}\right)
-\]
-simulator calls in the worst case and one fewer factor $1/\rho$ in expectation.
+For a horizon-$H$ linear MDP with a known $(k,\Lambda)$ stable core and $\varepsilon\in(0,1]$, $\delta,\rho\in(0,1/8)$, there is an efficient $\rho$-replicable policy estimator that is uniformly $\varepsilon$-optimal with probability at least $1-\delta$ and uses \[ \widetilde O\!\left(\frac{k^2\Lambda^2}{\varepsilon^2\rho^2} \left(\sum_{h=1}^H\sqrt h\right)^4\right) =\widetilde O\!\left(\frac{k^2\Lambda^2H^6}{\varepsilon^2\rho^2}\right) \] simulator calls in the worst case and one fewer factor $1/\rho$ in expectation.
 \end{corollary}
 
 This covers the core assumption of \citet{eaton2026linear} with $\Lambda\le\sqrt k$, improves its accuracy exponent from eight to two, and avoids ambient dimension $d$. It also tolerates approximate interpolation, with policy error increased by twice the sum of stagewise interpolation errors.
@@ -358,13 +305,7 @@ We use the following elementary dyadic construction. It is stated with explicit 
 
 \begin{lemma}[Dyadic Bernstein intervals]
 \label{lem:bernsteincs}
-Let $X_1,X_2,\ldots\in[0,B]$ be i.i.d. with mean $\mu$ and variance at most $s$. For $t\ge0$, let $n_t=2^t$ and
-\[
-u_t=\log\frac{4(t+1)^2}{\eta},
-\qquad
-w_t=\sqrt{\frac{2su_t}{n_t}}+\frac{2Bu_t}{3n_t}.
-\]
-Then, with probability at least $1-\eta$, $|\bar X_{n_t}-\mu|\le w_t$ for all $t\ge0$.
+Let $X_1,X_2,\ldots\in[0,B]$ be i.i.d. with mean $\mu$ and variance at most $s$. For $t\ge0$, let $n_t=2^t$ and \[ u_t=\log\frac{4(t+1)^2}{\eta}, \qquad w_t=\sqrt{\frac{2su_t}{n_t}}+\frac{2Bu_t}{3n_t}. \] Then, with probability at least $1-\eta$, $|\bar X_{n_t}-\mu|\le w_t$ for all $t\ge0$.
 \end{lemma}
 
 \begin{proof}
@@ -373,12 +314,7 @@ Bernstein's inequality gives probability at most $2e^{-u_t}$ at time $t$. Since 
 
 \subsection{Proof of Lemma~\ref{lem:grid}}
 
-Use the internal confidence level $\bar\eta=\min\{\eta,r\}$. Draw $U\sim\operatorname{Unif}[0,a]$ using shared randomness and form cells $I_z=[U+za,U+(z+1)a)$ for $z\in\mathbb Z$. At dyadic times compute
-\[
-C_t=[\bar X_{n_t}-w_t,\bar X_{n_t}+w_t],
-\]
-where $w_t$ is the width in Lemma~\ref{lem:bernsteincs} with $\eta$ replaced by $\bar\eta$.
-Stop at the first $t$ for which $C_t$ lies in one cell, and output that cell's midpoint clipped to $[0,B]$. Stop forcibly once $w_t\le ra/8$ and output the midpoint of the cell containing $\bar X_{n_t}$ if no cell was certified earlier. The forced output is used only to make a local worst-case bound. A global execution can instead interrupt the call and invoke the fallback of Theorem~\ref{thm:composition}.
+Use the internal confidence level $\bar\eta=\min\{\eta,r\}$. Draw $U\sim\operatorname{Unif}[0,a]$ using shared randomness and form cells $I_z=[U+za,U+(z+1)a)$ for $z\in\mathbb Z$. At dyadic times compute \[ C_t=[\bar X_{n_t}-w_t,\bar X_{n_t}+w_t], \] where $w_t$ is the width in Lemma~\ref{lem:bernsteincs} with $\eta$ replaced by $\bar\eta$. Stop at the first $t$ for which $C_t$ lies in one cell, and output that cell's midpoint clipped to $[0,B]$. Stop forcibly once $w_t\le ra/8$ and output the midpoint of the cell containing $\bar X_{n_t}$ if no cell was certified earlier. The forced output is used only to make a local worst-case bound. A global execution can instead interrupt the call and invoke the fallback of Theorem~\ref{thm:composition}.
 
 Let $G$ be the simultaneous confidence event from Lemma~\ref{lem:bernsteincs}. Let $D=D(U)$ be the distance from $\mu$ to the nearest grid boundary. If $G$ holds and $w_t\le D/4$, then $C_t$ lies inside the unique cell containing $\mu$. Consequently the uncapped stopping count is at most
 \begin{equation}
@@ -388,45 +324,20 @@ C\left[\frac{s}{D^2}\log\frac{\log(2+s/D^2+B/D)}{\eta}
 \end{equation}
 The logarithmic factors follow by solving $w_t\le D/4$ and are absorbed by $\widetilde O$.
 
-For fixed $\mu$, the random variable $D$ has density at most $2/a$ on $[0,a/2]$. The event $D<ra/2$ has probability at most $r$. On its complement, integrating~\eqref{eq:costgivenD} gives
-\[
-\frac{2}{a}\int_{ra/2}^{a/2}
-\left(\frac{s}{x^2}+\frac{B}{x}+1\right)dx
-=O\left(\frac{s}{ra^2}+\frac{B}{a}\log\frac1r+1\right).
-\]
-The forced threshold has count $\widetilde O(s/(r^2a^2)+B/(ra)+1)$. On the event $D<ra/2$, its contribution to the expectation is at most the probability $r$ times this cap. The event $G^c$ contributes at most $\bar\eta$ times the cap. Both contributions are within the displayed expected bound. On $G$ and $D\ge ra/2$, both executions certify the same cell containing $\mu$. The two confidence events fail with probability at most $2\bar\eta\le2\eta$, and the offset event has probability at most $r$. Rescaling the inputs $r,\eta$ by constants yields the advertised $4r+2\eta$ statement. On the correctness event, the cell midpoint is within $a/2$ of $\mu$. The larger bound $2a$ includes forced stopping and clipping.
+For fixed $\mu$, the random variable $D$ has density at most $2/a$ on $[0,a/2]$. The event $D<ra/2$ has probability at most $r$. On its complement, integrating~\eqref{eq:costgivenD} gives \[ \frac{2}{a}\int_{ra/2}^{a/2} \left(\frac{s}{x^2}+\frac{B}{x}+1\right)dx =O\left(\frac{s}{ra^2}+\frac{B}{a}\log\frac1r+1\right). \] The forced threshold has count $\widetilde O(s/(r^2a^2)+B/(ra)+1)$. On the event $D<ra/2$, its contribution to the expectation is at most the probability $r$ times this cap. The event $G^c$ contributes at most $\bar\eta$ times the cap. Both contributions are within the displayed expected bound. On $G$ and $D\ge ra/2$, both executions certify the same cell containing $\mu$. The two confidence events fail with probability at most $2\bar\eta\le2\eta$, and the offset event has probability at most $r$. Rescaling the inputs $r,\eta$ by constants yields the advertised $4r+2\eta$ statement. On the correctness event, the cell midpoint is within $a/2$ of $\mu$. The larger bound $2a$ includes forced stopping and clipping.
 
 For a finite-bit implementation, round $a$ upward to a dyadic rational and draw $U$ from a uniform rational mesh of width at most $r^2a$. The bound on the probability that $D<x$ gains only an additive $r^2$, which is absorbed by the local budget. The number of random bits and all output representations are polynomial in the displayed parameters.
 
 \subsection{Proof of Theorem~\ref{thm:rlcb}}
 
-Split the local replication and correctness budgets into four equal parts. Draw independent pairs $(X_\ell,X'_\ell)$ and set $Z_\ell=(X_\ell-X'_\ell)^2/2$. Then $0\le Z_\ell\le B^2/2$ and $\E Z_\ell=v$. Apply Lemma~\ref{lem:grid} to $Z$ with the range variance bound $B^4/4$ and target width
-\[
-a_v=B^2m^{-1/2}.
-\]
-The result $\widehat v$ satisfies $|\widehat v-v|\le2a_v$. Let $s$ be the smallest element of the dyadic set $\{2^zB^2m^{-1/2}:z\ge0\}$ that is at least $\widehat v+2a_v$, capped at $B^2$. On the correctness event,
+Split the local replication and correctness budgets into four equal parts. Draw independent pairs $(X_\ell,X'_\ell)$ and set $Z_\ell=(X_\ell-X'_\ell)^2/2$. Then $0\le Z_\ell\le B^2/2$ and $\E Z_\ell=v$. Apply Lemma~\ref{lem:grid} to $Z$ with the range variance bound $B^4/4$ and target width \[ a_v=B^2m^{-1/2}. \] The result $\widehat v$ satisfies $|\widehat v-v|\le2a_v$. Let $s$ be the smallest element of the dyadic set $\{2^zB^2m^{-1/2}:z\ge0\}$ that is at least $\widehat v+2a_v$, capped at $B^2$. On the correctness event,
 \begin{equation}
 v\le s\le C(v+B^2m^{-1/2}).
 \label{eq:vscale}
 \end{equation}
 The variance-scale call has expected cost $\widetilde O(m/r)$ and capped cost $\widetilde O(m/r^2)$ by Lemma~\ref{lem:grid}.
 
-Conditional on a shared replicated $s$, set
-\[
-a=C_0\left(\sqrt{\frac{s\log(1/\eta)}{m}}
-+\frac{B\log(1/\eta)}{m^{3/4}}\right)
-\]
-and apply Lemma~\ref{lem:grid} to $X$ using variance bound $s$ and width $a$. Let its output be $q$ and return
-\[
-\LCB_{m,r,\eta}(X)=\Pi_{[0,B]}(q-2a).
-\]
-On the joint correctness event, $|q-\mu|\le2a$, hence the output is a lower bound and its error is at most $4a$. By~\eqref{eq:vscale} and $\sqrt{x+y}\le\sqrt x+\sqrt y$,
-\[
-a\le C\left(\sqrt{\frac{v\log(1/\eta)}m}
-+\frac{B\sqrt{\log(1/\eta)}}{m^{3/4}}
-+\frac{B\log(1/\eta)}{m^{3/4}}\right),
-\]
-which gives~\eqref{eq:rlcbwidth}.
+Conditional on a shared replicated $s$, set \[ a=C_0\left(\sqrt{\frac{s\log(1/\eta)}{m}} +\frac{B\log(1/\eta)}{m^{3/4}}\right) \] and apply Lemma~\ref{lem:grid} to $X$ using variance bound $s$ and width $a$. Let its output be $q$ and return \[ \LCB_{m,r,\eta}(X)=\Pi_{[0,B]}(q-2a). \] On the joint correctness event, $|q-\mu|\le2a$, hence the output is a lower bound and its error is at most $4a$. By~\eqref{eq:vscale} and $\sqrt{x+y}\le\sqrt x+\sqrt y$, \[ a\le C\left(\sqrt{\frac{v\log(1/\eta)}m} +\frac{B\sqrt{\log(1/\eta)}}{m^{3/4}} +\frac{B\log(1/\eta)}{m^{3/4}}\right), \] which gives~\eqref{eq:rlcbwidth}.
 
 For the mean call, $a^2\ge C s\log(1/\eta)/m$, so the first term of Lemma~\ref{lem:grid} is $\widetilde O(m/r)$. Also $B/a\le Cm^{3/4}$ up to logarithms. The capped count is $\widetilde O(m/r^2)$. Union bounds over the two replicated calls and a constant rescaling of local budgets finish the proof.
 
@@ -447,11 +358,7 @@ Correctness on the uncapped branch fails with probability at most $\sum_j\eta_j\
 
 Consider two independent executions with shared internal randomness. If their transcripts agree before task $j$, the premise of the theorem says the two population laws at task $j$ agree. The conditional probability that the local outputs differ is at most $r_j$. A sequential union bound makes the probability of a local disagreement before either cap at most $\sum_jr_j\le\rho/12$. By Markov's inequality, one execution reaches the cap with probability at most $E_0/M=\rho/12$. The probability that either does is at most $\rho/6$. Thus total disagreement is below $\rho$ after harmless constant adjustment.
 
-Finally, the uncapped work has expectation at most $E_0$. The fallback is invoked with probability at most $E_0/M$ and costs at most $M$, so it adds at most $E_0$ in expectation. The claimed bounds follow. The allocation is optimal because
-\[
-\left(\sum_j\sqrt{c_j}\right)^2
-\le\left(\sum_jc_j/r_j\right)\left(\sum_jr_j\right).
-\]
+Finally, the uncapped work has expectation at most $E_0$. The fallback is invoked with probability at most $E_0/M$ and costs at most $M$, so it adds at most $E_0$ in expectation. The claimed bounds follow. The allocation is optimal because \[ \left(\sum_j\sqrt{c_j}\right)^2 \le\left(\sum_jc_j/r_j\right)\left(\sum_jr_j\right). \]
 
 \section{Replicable OPPQ and its planning proof}
 \label{app:planning}
@@ -461,19 +368,17 @@ Finally, the uncapped work has expectation at most $E_0$. The fallback is invoke
 The algorithm below uses $\operatorname{clip}_b(x)=\min\{b,\max\{0,x\}\}$. Every vector and action maximum uses deterministic tie-breaking. Local budgets are assigned by Theorem~\ref{thm:composition} with $c_j=m$ for outer calls and $c_j=m_1$ for inner calls.
 
 \begin{center}
-\fbox{\begin{minipage}{0.94\linewidth}
-\textbf{Algorithm 1: $\OPPQ$}
+\fbox{\begin{minipage}{0.94\linewidth} \textbf{Algorithm 1: $\OPPQ$}
 \begin{enumerate}
 \item Set $\Theta_{0,0}=\{0\}$, $R'=\lceil C\log(T/\varepsilon)\rceil$, $R=\lceil CTR'\rceil$, $m=\lceil C T^3\varepsilon^{-2}\polylog\rceil$, and $m_1=\lceil CT^2\polylog\rceil$.
 \item For $i=0,1,\ldots,R'$:
   \begin{enumerate}
   \item For every anchor $k$, set
-  $\underline w_{i,0}(k)=\LCB_{m,r_{i,0,k},\eta_{i,0,k}}(V_{\Theta_{i,0}}(S'))$ for $S'\sim P_k$.
+$\underline w_{i,0}(k)=\LCB_{m,r_{i,0,k},\eta_{i,0,k}}(V_{\Theta_{i,0}}(S'))$ for $S'\sim P_k$.
   \item For $j=1,\ldots,R$:
     \begin{enumerate}
     \item For every anchor $k$, let
-    $D_{i,j,k}(S')=\operatorname{clip}_{2^{-i}T}(V_{\Theta_{i,j-1}}(S')-V_{\Theta_{i,0}}(S'))$ and set
-    $\underline d_{i,j}(k)=\LCB_{m_1,r_{i,j,k},\eta_{i,j,k}}(D_{i,j,k}(S'))$.
+$D_{i,j,k}(S')=\operatorname{clip}_{2^{-i}T}(V_{\Theta_{i,j-1}}(S')-V_{\Theta_{i,0}}(S'))$ and set $\underline d_{i,j}(k)=\LCB_{m_1,r_{i,j,k},\eta_{i,j,k}}(D_{i,j,k}(S'))$.
     \item Set $\underline w_{i,j}=\operatorname{clip}_{T}(\underline w_{i,0}+\underline d_{i,j})$ coordinatewise and $\Theta_{i,j}=\Theta_{i,j-1}\cup\{\underline w_{i,j}\}$.
     \end{enumerate}
   \item Set $\Theta_{i+1,0}=\Theta_{i,R}$.
@@ -488,51 +393,21 @@ The global sample monitor and fallback are those of Theorem~\ref{thm:composition
 
 We give enough detail to show that the change of estimator is legitimate. The argument follows the monotone proof of \citet{yang2019sampleoptimal}, but all statistical statements have been removed from the lemma.
 
-Let $P^\pi$ be the transition kernel of policy $\pi$. For a bounded $V$, write
-\[
-\sigma_V(s,a)=\operatorname{Var}_{S'\sim P(\cdot\mid s,a)}[V(S')].
-\]
-The anchor condition implies $\sum_k\phi_k(s,a)u_k$ is between the minimum and maximum anchor values whenever $u\in\mathbb R^K$.
+Let $P^\pi$ be the transition kernel of policy $\pi$. For a bounded $V$, write \[ \sigma_V(s,a)=\operatorname{Var}_{S'\sim P(\cdot\mid s,a)}[V(S')]. \] The anchor condition implies $\sum_k\phi_k(s,a)u_k$ is between the minimum and maximum anchor values whenever $u\in\mathbb R^K$.
 
 \begin{lemma}[Total variance]
 \label{lem:totalvariance}
-For any stationary policy $\pi$ and its value $v^\pi$,
-\[
-\left\|(I-\gamma P^\pi)^{-1}\sqrt{\sigma_{v^\pi}^\pi}\right\|_\infty
-\le C T^{3/2},
-\]
-where the square root is coordinatewise.
+For any stationary policy $\pi$ and its value $v^\pi$, \[ \left\|(I-\gamma P^\pi)^{-1}\sqrt{\sigma_{v^\pi}^\pi}\right\|_\infty \le C T^{3/2}, \] where the square root is coordinatewise.
 \end{lemma}
 
 \begin{proof}
-This is the total-variance resolvent lemma of \citet[Lemma~C.1]{sidford2018nearoptimal}. We include its short argument. Let $\Sigma^\pi(s)$ be the conditional variance of the discounted return from $s$. The law of total variance and the Bellman equation give
-\[
-\Sigma^\pi=\gamma^2\sigma_{v^\pi}^\pi+\gamma^2P^\pi\Sigma^\pi,
-\qquad
-\|\Sigma^\pi\|_\infty\le T^2.
-\]
-Consequently
+This is the total-variance resolvent lemma of \citet[Lemma~C.1]{sidford2018nearoptimal}. We include its short argument. Let $\Sigma^\pi(s)$ be the conditional variance of the discounted return from $s$. The law of total variance and the Bellman equation give \[ \Sigma^\pi=\gamma^2\sigma_{v^\pi}^\pi+\gamma^2P^\pi\Sigma^\pi, \qquad \|\Sigma^\pi\|_\infty\le T^2. \] Consequently
 \begin{equation}
 \|(I-\gamma^2P^\pi)^{-1}\sigma_{v^\pi}^\pi\|_\infty
 \le \gamma^{-2}T^2.
 \label{eq:variancebellman}
 \end{equation}
-For every nonnegative vector $z$, Jensen and Cauchy-Schwarz imply
-\[
-\|(I-\gamma P^\pi)^{-1}\sqrt z\|_\infty^2
-\le T\,\|(I-\gamma P^\pi)^{-1}z\|_\infty.
-\]
-If $y=(I-\gamma^2P^\pi)^{-1}z$, then
-\[
-(I-\gamma P^\pi)^{-1}z
-=(1-\gamma)(I-\gamma P^\pi)^{-1}y+\gamma y,
-\]
-because $I-\gamma^2P^\pi=(1-\gamma)I+\gamma(I-\gamma P^\pi)$. Hence
-\[
-\|(I-\gamma P^\pi)^{-1}z\|_\infty
-\le(1+\gamma)\|(I-\gamma^2P^\pi)^{-1}z\|_\infty.
-\]
-Apply this with $z=\sigma_{v^\pi}^\pi$ and use~\eqref{eq:variancebellman}. For $\gamma\ge1/2$, the result is at most $CT^{3/2}$. For $\gamma<1/2$, the trivial range bound gives the same conclusion.
+For every nonnegative vector $z$, Jensen and Cauchy-Schwarz imply \[ \|(I-\gamma P^\pi)^{-1}\sqrt z\|_\infty^2 \le T\,\|(I-\gamma P^\pi)^{-1}z\|_\infty. \] If $y=(I-\gamma^2P^\pi)^{-1}z$, then \[ (I-\gamma P^\pi)^{-1}z =(1-\gamma)(I-\gamma P^\pi)^{-1}y+\gamma y, \] because $I-\gamma^2P^\pi=(1-\gamma)I+\gamma(I-\gamma P^\pi)$. Hence \[ \|(I-\gamma P^\pi)^{-1}z\|_\infty \le(1+\gamma)\|(I-\gamma^2P^\pi)^{-1}z\|_\infty. \] Apply this with $z=\sigma_{v^\pi}^\pi$ and use~\eqref{eq:variancebellman}. For $\gamma\ge1/2$, the result is at most $CT^{3/2}$. For $\gamma<1/2$, the trivial range bound gives the same conclusion.
 \end{proof}
 
 \begin{proof}[Proof of Lemma~\ref{lem:robustoppq}]
@@ -543,13 +418,7 @@ We proceed by outer induction. The base case holds because $0\le v^*\le T$. Supp
 \|v^*-V_{\Theta_{i,0}}\|_\infty\le2^{-i}T.
 \label{eq:outerinduction}
 \end{equation}
-Every outer and inner anchor vector is a coordinatewise lower estimate of the corresponding anchor expectation. Convex interpolation therefore makes the induced approximate backup no larger than the exact backup. Taking the maximum with all earlier vectors gives
-\[
-V_{\Theta_{i,j-1}}\le V_{\Theta_{i,j}}
-\le \mathcal T_{\pi_{i,j}}V_{\Theta_{i,j}}
-\le v^{\pi_{i,j}}\le v^*.
-\]
-This proves~\eqref{eq:monotone} and shows that the clipping range in~\eqref{eq:control} is valid.
+Every outer and inner anchor vector is a coordinatewise lower estimate of the corresponding anchor expectation. Convex interpolation therefore makes the induced approximate backup no larger than the exact backup. Taking the maximum with all earlier vectors gives \[ V_{\Theta_{i,j-1}}\le V_{\Theta_{i,j}} \le \mathcal T_{\pi_{i,j}}V_{\Theta_{i,j}} \le v^{\pi_{i,j}}\le v^*. \] This proves~\eqref{eq:monotone} and shows that the clipping range in~\eqref{eq:control} is valid.
 
 Let $e_{i,0}(k)=P_kV_{\Theta_{i,0}}-\underline w_{i,0}(k)$ and let $e_{i,j}(k)$ be the analogous total lower error at inner step $j$. The assumed oracle inequalities and the anchor convex combination imply, uniformly in $(s,a)$,
 \begin{align}
@@ -571,14 +440,7 @@ v^*-V_{\Theta_{i,R}}
 +C\sum_{t=0}^{R-1}\gamma^t(P^{\pi^*})^t e_{i,R-t}^{\pi^*}.
 \label{eq:unrollplanner}
 \end{equation}
-The first term is at most $2^{-i-3}T$ for $R\ge CT\log(T/\varepsilon)$. Apply Lemma~\ref{lem:totalvariance} to the leading part of~\eqref{eq:errorboundplanner}. The remaining terms sum geometrically through $(I-\gamma P^{\pi^*})^{-1}$ and contribute at most
-\[
-C\left[\frac{T^{3/2}}{\sqrt m}
-+\frac{2^{-i}T^2}{\sqrt m}
-+\frac{T^2}{m^{3/4}}
-+\frac{2^{-i}T^2}{\sqrt{m_1}}\right].
-\]
-With $m=\widetilde\Theta(T^3/\varepsilon^2)$, $m_1=\widetilde\Theta(T^2)$, and the epoch schedule stopped once $2^{-i}T\asymp\varepsilon$, the bracket is at most $2^{-i-3}T$ after increasing constants. Hence $\|v^*-V_{\Theta_{i+1,0}}\|_\infty\le2^{-i-1}T$. The outer induction closes. At $R'=\Theta(\log(T/\varepsilon))$, monotonicity gives an $O(\varepsilon)$-optimal decoded policy. Rescale the target by a universal constant to obtain $\varepsilon$.
+The first term is at most $2^{-i-3}T$ for $R\ge CT\log(T/\varepsilon)$. Apply Lemma~\ref{lem:totalvariance} to the leading part of~\eqref{eq:errorboundplanner}. The remaining terms sum geometrically through $(I-\gamma P^{\pi^*})^{-1}$ and contribute at most \[ C\left[\frac{T^{3/2}}{\sqrt m} +\frac{2^{-i}T^2}{\sqrt m} +\frac{T^2}{m^{3/4}} +\frac{2^{-i}T^2}{\sqrt{m_1}}\right]. \] With $m=\widetilde\Theta(T^3/\varepsilon^2)$, $m_1=\widetilde\Theta(T^2)$, and the epoch schedule stopped once $2^{-i}T\asymp\varepsilon$, the bracket is at most $2^{-i-3}T$ after increasing constants. Hence $\|v^*-V_{\Theta_{i+1,0}}\|_\infty\le2^{-i-1}T$. The outer induction closes. At $R'=\Theta(\log(T/\varepsilon))$, monotonicity gives an $O(\varepsilon)$-optimal decoded policy. Rescale the target by a universal constant to obtain $\varepsilon$.
 \end{proof}
 
 \paragraph{A note on the $m^{-3/4}$ term.} The bound $T^2/m^{3/4}$ is at most a constant multiple of the target $\varepsilon$ when $m\gtrsim T^{8/3}/\varepsilon^{4/3}$. The chosen $m\asymp T^3/\varepsilon^2$ dominates this for the stated range. Thus the replicated confidence primitive does not alter the original epoch schedule.
@@ -606,15 +468,7 @@ If no local disagreement and no global cap occurs, the scalar outputs, every $\T
 
 \subsection{Proof of Lemma~\ref{lem:rarecoins}}
 
-We reduce to the geometric argument of \citet[Theorem~4.46 and Appendix~A.2]{hopkins2024highdim}, while recording the only change needed for rare means. Let
-\[
-Q=[b-\Delta,b+\Delta]^n.
-\]
-Fix a shared random string that is simultaneously good for average replicability over $Q$ and correctness over its faces. Markov's inequality shows that a constant fraction of strings are good. For an output sign vector $y\in\{-1,+1\}^n$, define the canonical cell
-\[
-F_y=\{p\in Q:\Prb[A(S_p)=y]\ge3/4\}.
-\]
-After an arbitrarily small thickening, distinct cells have disjoint interiors, their union covers a $1-O(\rho)$ fraction of $Q$, and correctness forces $F_y$ to meet essentially only those cube faces consistent with $y$. The reflected-cube partition lemma of \citet[Lemma~A.10]{hopkins2024highdim}, after the affine map $Q\to[-1,1]^n$, gives
+We reduce to the geometric argument of \citet[Theorem~4.46 and Appendix~A.2]{hopkins2024highdim}, while recording the only change needed for rare means. Let \[ Q=[b-\Delta,b+\Delta]^n. \] Fix a shared random string that is simultaneously good for average replicability over $Q$ and correctness over its faces. Markov's inequality shows that a constant fraction of strings are good. For an output sign vector $y\in\{-1,+1\}^n$, define the canonical cell \[ F_y=\{p\in Q:\Prb[A(S_p)=y]\ge3/4\}. \] After an arbitrarily small thickening, distinct cells have disjoint interiors, their union covers a $1-O(\rho)$ fraction of $Q$, and correctness forces $F_y$ to meet essentially only those cube faces consistent with $y$. The reflected-cube partition lemma of \citet[Lemma~A.10]{hopkins2024highdim}, after the affine map $Q\to[-1,1]^n$, gives
 \begin{equation}
 \frac{\operatorname{vol}_{n-1}(\bigcup_y\partial F_y\cap Q)}
 {\operatorname{vol}_n(Q)}
@@ -633,92 +487,31 @@ D_{\mathrm{KL}}(S_p\|S_q)
 \end{align}
 Pinsker's inequality implies that the probability of every output changes by at most $1/8$ whenever $\|p-q\|_2\le R=c\sqrt{b/m}$. Thus every point within distance $R$ of a canonical boundary has constant probability of producing different outputs on two independent samples under the same good random string.
 
-Integrating the parallel surfaces for thickenings between $0$ and $R$, as in the cited reflection proof, and using~\eqref{eq:boundaryrare}, shows that a uniformly random $p\in Q$ lies in this unstable region with probability
-\[
-\widetilde\Omega\!\left(\frac{R\sqrt n}{\Delta}\right)
-=\widetilde\Omega\!\left(\sqrt{\frac{nb}{m\Delta^2}}\right).
-\]
-Average replicability of the good string makes this at most $O(\rho)$. Rearranging yields~\eqref{eq:rarecoin}. The proof for unequal fixed coordinate counts gives the corresponding total-coordinate statement through the same mutual-information bound. We only use the equal-count consequence.
+Integrating the parallel surfaces for thickenings between $0$ and $R$, as in the cited reflection proof, and using~\eqref{eq:boundaryrare}, shows that a uniformly random $p\in Q$ lies in this unstable region with probability \[ \widetilde\Omega\!\left(\frac{R\sqrt n}{\Delta}\right) =\widetilde\Omega\!\left(\sqrt{\frac{nb}{m\Delta^2}}\right). \] Average replicability of the good string makes this at most $O(\rho)$. Rearranging yields~\eqref{eq:rarecoin}. The proof for unequal fixed coordinate counts gives the corresponding total-coordinate statement through the same mutual-information bound. We only use the equal-count consequence.
 
 \subsection{Proof of Theorem~\ref{thm:lower}}
 
-Take $n=\lfloor(K-1)/2\rfloor$. The states are $s_1,\ldots,s_n$ and an absorbing state $z$. At each $s_i$ there are actions $a_i^0,a_i^1$. Both give reward one. From $z$, reward is zero and the process stays at $z$. Action $a_i^0$ stays in $s_i$ with probability $1-b$ and moves to $z$ otherwise. Action $a_i^1$ uses failure probability $b+\theta_i\Delta$. Let
-\[
-b=\frac{1}{8T},
-\qquad
-\Delta=32\frac{\varepsilon}{T^2}.
-\]
-For $\varepsilon\le T/1024$, we have $\Delta\le b/4$. Other constant ranges can be covered by adjusting the construction or are irrelevant to the high-accuracy statement.
+Take $n=\lfloor(K-1)/2\rfloor$. The states are $s_1,\ldots,s_n$ and an absorbing state $z$. At each $s_i$ there are actions $a_i^0,a_i^1$. Both give reward one. From $z$, reward is zero and the process stays at $z$. Action $a_i^0$ stays in $s_i$ with probability $1-b$ and moves to $z$ otherwise. Action $a_i^1$ uses failure probability $b+\theta_i\Delta$. Let \[ b=\frac{1}{8T}, \qquad \Delta=32\frac{\varepsilon}{T^2}. \] For $\varepsilon\le T/1024$, we have $\Delta\le b/4$. Other constant ranges can be covered by adjusting the construction or are irrelevant to the high-accuracy statement.
 
-For a stationary action with failure probability $f$,
-\[
-V(f)=1+\gamma(1-f)V(f)
-=\frac{1}{T^{-1}+\gamma f}.
-\]
-For every $f\in[b-\Delta,b+\Delta]$, the denominator lies between universal multiples of $T^{-1}$. The mean value theorem gives
-\[
-|V(b+\Delta)-V(b)|
-=\frac{\gamma\Delta}{(T^{-1}+\gamma\xi)^2}
-\ge c\Delta T^2>8\varepsilon
-\]
-for an intermediate $\xi$ and the chosen constants. Hence a deterministic stationary $\varepsilon$-optimal policy must choose the action with smaller failure probability at every $s_i$.
+For a stationary action with failure probability $f$, \[ V(f)=1+\gamma(1-f)V(f) =\frac{1}{T^{-1}+\gamma f}. \] For every $f\in[b-\Delta,b+\Delta]$, the denominator lies between universal multiples of $T^{-1}$. The mean value theorem gives \[ |V(b+\Delta)-V(b)| =\frac{\gamma\Delta}{(T^{-1}+\gamma\xi)^2} \ge c\Delta T^2>8\varepsilon \] for an intermediate $\xi$ and the chosen constants. Hence a deterministic stationary $\varepsilon$-optimal policy must choose the action with smaller failure probability at every $s_i$.
 
 For a randomized stationary policy, let $x_i$ be the probability assigned to the unknown action. If $\theta_i=+1$, this is the worse action and $\varepsilon$-optimality forces $x_i<1/2$. If $\theta_i=-1$, the known action is worse and $\varepsilon$-optimality forces $x_i>1/2$. The same value-gap calculation proves both claims. Therefore thresholding $x_i$ recovers $\theta_i$. Exact equality of output policies implies equality of the decoded sign vectors.
 
-Give each state-action pair its own one-hot feature. These are anchors and express the transition model, with $2n+1=\Theta(K)$ anchors including $z$. Extra duplicate anchors pad the construction when necessary. A parallel sampling algorithm taking $m$ rounds supplies $m$ Bernoulli failure observations for each unknown action. Known-action and absorbing samples can be simulated without data. The induced sign algorithm is $\rho$-replicable and correct with the same constant probability. Lemma~\ref{lem:rarecoins} yields
-\[
-m=\widetilde\Omega\!\left(
-\frac{nT^3}{\varepsilon^2\rho^2}
-\right).
-\]
-Each parallel round has $\Theta(n)$ simulator calls, giving $\widetilde\Omega(K^2T^3/(\varepsilon^2\rho^2))$ total calls.
+Give each state-action pair its own one-hot feature. These are anchors and express the transition model, with $2n+1=\Theta(K)$ anchors including $z$. Extra duplicate anchors pad the construction when necessary. A parallel sampling algorithm taking $m$ rounds supplies $m$ Bernoulli failure observations for each unknown action. Known-action and absorbing samples can be simulated without data. The induced sign algorithm is $\rho$-replicable and correct with the same constant probability. Lemma~\ref{lem:rarecoins} yields \[ m=\widetilde\Omega\!\left( \frac{nT^3}{\varepsilon^2\rho^2} \right). \] Each parallel round has $\Theta(n)$ simulator calls, giving $\widetilde\Omega(K^2T^3/(\varepsilon^2\rho^2))$ total calls.
 
 \section{Stable signed-core compiler}
 \label{app:signed}
 
-Consider a finite-horizon linear MDP with rewards in $[0,1]$. Let $C=\{x_i\}_{i=1}^k$ and assume a deterministic coefficient oracle satisfying
-\[
-\phi(x)=\sum_i c_i(x)\phi(x_i),
-\qquad
-\sup_x\|c(x)\|_1\le\Lambda.
-\]
-Set $\widehat V_{H+1}=0$. At stage $h$, estimate every core mean
-\[
-q_{h,i}=\E[R_h(x_i)+\widehat V_{h+1}(S')]
-\]
-replicably to error $\gamma_h$, reconstruct
-\[
-\widehat Q_h(x)=\Pi_{[0,H-h+1]}\left(\sum_i c_i(x)\widehat q_{h,i}\right),
-\]
-and use a fixed greedy decoder.
+Consider a finite-horizon linear MDP with rewards in $[0,1]$. Let $C=\{x_i\}_{i=1}^k$ and assume a deterministic coefficient oracle satisfying \[ \phi(x)=\sum_i c_i(x)\phi(x_i), \qquad \sup_x\|c(x)\|_1\le\Lambda. \] Set $\widehat V_{H+1}=0$. At stage $h$, estimate every core mean \[ q_{h,i}=\E[R_h(x_i)+\widehat V_{h+1}(S')] \] replicably to error $\gamma_h$, reconstruct \[ \widehat Q_h(x)=\Pi_{[0,H-h+1]}\left(\sum_i c_i(x)\widehat q_{h,i}\right), \] and use a fixed greedy decoder.
 
-If all core estimates are correct, linear Bellman closure gives
-\[
-\|\widehat Q_h-\mathcal T_h\widehat V_{h+1}\|_\infty
-\le\Lambda\gamma_h.
-\]
-The standard approximate dynamic-programming induction gives
+If all core estimates are correct, linear Bellman closure gives \[ \|\widehat Q_h-\mathcal T_h\widehat V_{h+1}\|_\infty \le\Lambda\gamma_h. \] The standard approximate dynamic-programming induction gives
 \begin{equation}
 \|V_1^*-V_1^{\widehat\pi}\|_\infty
 \le2\Lambda\sum_{h=1}^H\gamma_h.
 \label{eq:signederror}
 \end{equation}
 
-Let $B_h=H-h+1$, $G=\varepsilon/(2\Lambda)$, and $S_H=\sum_h\sqrt{B_h}$. A scalar query at stage $h$ and core point $i$ has expected cost $\widetilde O(B_h^2/(\gamma_h^2r_{h,i}))$. For a total stage budget $r_h$, symmetry gives $r_{h,i}=r_h/k$. Jointly minimizing
-\[
-\sum_h\frac{k^2B_h^2}{\gamma_h^2r_h}
-\quad\text{subject to}\quad
-\sum_h\gamma_h=G,
-\quad
-\sum_hr_h=\Theta(\rho)
-\]
-gives
-\[
-\gamma_h=G\frac{\sqrt{B_h}}{S_H},
-\qquad
-r_h=\Theta(\rho)\frac{\sqrt{B_h}}{S_H}.
-\]
-The expected count is $\widetilde O(k^2\Lambda^2S_H^4/(\varepsilon^2\rho))$. The global cutoff adds one $1/\rho$ in the worst case. Assigning local confidence budgets with total at most $\delta$ gives the stated correctness probability. Replicability follows by backward induction through the adaptive query transcript. This proves Corollary~\ref{cor:signed}.
+Let $B_h=H-h+1$, $G=\varepsilon/(2\Lambda)$, and $S_H=\sum_h\sqrt{B_h}$. A scalar query at stage $h$ and core point $i$ has expected cost $\widetilde O(B_h^2/(\gamma_h^2r_{h,i}))$. For a total stage budget $r_h$, symmetry gives $r_{h,i}=r_h/k$. Jointly minimizing \[ \sum_h\frac{k^2B_h^2}{\gamma_h^2r_h} \quad\text{subject to}\quad \sum_h\gamma_h=G, \quad \sum_hr_h=\Theta(\rho) \] gives \[ \gamma_h=G\frac{\sqrt{B_h}}{S_H}, \qquad r_h=\Theta(\rho)\frac{\sqrt{B_h}}{S_H}. \] The expected count is $\widetilde O(k^2\Lambda^2S_H^4/(\varepsilon^2\rho))$. The global cutoff adds one $1/\rho$ in the worst case. Assigning local confidence budgets with total at most $\delta$ gives the stated correctness probability. Replicability follows by backward induction through the adaptive query transcript. This proves Corollary~\ref{cor:signed}.
 
 For the core definition of \citet{eaton2026linear}, $\phi(x)=\sum_i\eta_i\nu_i\phi(x_i)$ with $\|\eta\|_2\le\sqrt k$ and $\nu$ a probability vector. Taking $c_i=\eta_i\nu_i$ gives $\|c\|_1\le\|\eta\|_2\|\nu\|_2\le\sqrt k$.
 
