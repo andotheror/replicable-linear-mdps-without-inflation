@@ -14,7 +14,7 @@ Our results provide: (i) the first efficient exact-replicability rate for anchor
 
 ## Keywords
 
-replicable, linear, mdps, without, horizon, inflation, learning, requires, executions
+replicability, linear Markov decision processes, reinforcement learning theory, discounted MDPs, policy estimation, sample complexity
 
 ## Files
 
